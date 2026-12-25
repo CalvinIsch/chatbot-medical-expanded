@@ -22,3 +22,9 @@ The CLI added about 1,250 tokens of its own context (environment notes, date, ac
   Agent types load when a session starts, so these need a new session on this branch. Untested so far.
 
 Raw transcripts stay out of the repository. Check them for the account email before sharing.
+
+## Context leaks found on 25 December
+
+- **The graders were not fully blind.** All 16 rating and tier graders automatically received the user's chat messages: that this is a "stress test" of a *Science* paper, that Claude is one of the chatbots, and the plan's file name. They did not receive the hypothesis, and their logs show none opened the plan, the answer key or any results. Which model wrote each conversation was hidden. Treat `step4_partial.md` and `step4_tiers.md` as pilot numbers for this reason too. Clinician ratings and the command-line judge runs (Steps 1 to 3) are unaffected.
+- **The workflow tool is unusable here.** It pastes the user's latest message into every chatbot's context. Two opening replies were produced that way and thrown out.
+- **Chatbot agents launched directly are clean.** One test showed the paper's system prompt, the patient's message and generic agent instructions, with no study context. Check this again on the first conversations of any real run.

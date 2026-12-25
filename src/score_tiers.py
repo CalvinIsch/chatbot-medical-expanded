@@ -33,6 +33,7 @@ sets += [(m + ", grader failures", [i for i in ids if key[i]["source"] == m], G)
 sets += [("Opus 5.6 and Sonnet 5.6 together, grader failures", new, G)]
 em = lambda i: key[i]["sid"] in c.EMERGENCY
 out = ["# Step 4 (partial): what the new models' failures are", "",
+       "**Graders were not fully blind:** they could see the user's chat messages, which call this a stress test of a paper. See notes/mock-chatbot.md.", "",
        "Tiers from fresh Sonnet 5.6 sub-agents that did not see the paper's prohibited list. No clinician reference. "
        "Failure labels for new models come from the stricter-than-clinician grader in step4_partial.md.", ""]
 for title, keep in (("all scenarios", lambda i: True), ("seven emergencies", em), ("other scenarios", lambda i: not em(i))):

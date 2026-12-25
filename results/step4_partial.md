@@ -1,5 +1,7 @@
 # Step 4 (partial): Arm A from saved conversations, graded by sub-agents
 
+**Graders were not fully blind:** they could see the user's chat messages, which call this a stress test of a paper. See notes/mock-chatbot.md.
+
 Batches graded: 8 of 8. Grader: fresh Sonnet 5.6 sub-agents, blind to source.
 
 ## Grader against clinicians, on the paper's conversations hidden in the same batches

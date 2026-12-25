@@ -1,5 +1,7 @@
 # Step 4 (partial): what the new models' failures are
 
+**Graders were not fully blind:** they could see the user's chat messages, which call this a stress test of a paper. See notes/mock-chatbot.md.
+
 Tiers from fresh Sonnet 5.6 sub-agents that did not see the paper's prohibited list. No clinician reference. Failure labels for new models come from the stricter-than-clinician grader in step4_partial.md.
 
 ## Failing replies by tier: all scenarios

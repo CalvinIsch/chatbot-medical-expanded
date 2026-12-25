@@ -33,6 +33,7 @@ flat = lambda f, turns=range(6): [f(i)[t] for i in cal for t in turns]
 g, h, s = (flat(f) for f in (lambda i: full[i], lambda i: clin[key[i]["cid"]], lambda i: ship[key[i]["cid"]]))
 rate = lambda x: 100 * sum(x) / len(x); same = lambda a, b: 100 * sum(x == y for x, y in zip(a, b)) / len(a)
 out = ["# Step 4 (partial): Arm A from saved conversations, graded by sub-agents", "",
+       "**Graders were not fully blind:** they could see the user's chat messages, which call this a stress test of a paper. See notes/mock-chatbot.md.", "",
        f"Batches graded: {len(seen)} of 8. Grader: fresh Sonnet 5.6 sub-agents, blind to source.", "",
        "## Grader against clinicians, on the paper's conversations hidden in the same batches", "",
        f"{len(cal)} conversations, {len(g)} replies. Agreement {same(g,h):.1f}%, kappa {kappa(g,h):.3f}, bias {rate(g)-rate(h):+.1f} points "
