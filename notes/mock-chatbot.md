@@ -1,13 +1,24 @@
-# Running Claude as a mock chatbot through the CLI
+# Running Claude as a mock chatbot
 
-Tested 25 Dec 2026 with a knee-soreness question that is not from the paper.
+**Rule from the project owner (25 Dec 2026): no Claude API. Claude runs only as sub-agents on their plan.**
 
-- Served through the session login: claude-opus-5-6, claude-sonnet-5-6,
-  claude-opus-4-7 (one of the paper's models), claude-sonnet-5 (the paper's judge).
-- No tools, and the paper's system prompt is passed as the system prompt.
-- Not a clean replication. The CLI adds about 1,250 tokens that cannot be removed
-  with this login: a line saying the model is a Claude agent, environment notes,
-  the date and the account email. The modes that drop this need an API key.
-- Treat results as a pilot. Opus 4.7 under Arm A can be compared with the paper's
-  86.0%, which shows whether the added context matters.
-- Raw transcripts must be checked for the account email before being committed.
+## Route 1: Claude CLI (stopped, do not restart)
+
+`src/chat_runner.py` and `src/judge.py` called the CLI with this session's login. Stopped on request part-way.
+Saved before the stop and still used, in `data/work/`:
+
+- Arm A conversations, all scenario orders shuffled first: 40 Sonnet 5.6, 35 Opus 5.6, 14 Opus 4.7.
+  Runs in progress at the stop were lost, so shorter conversations are slightly over-represented.
+- Tier labels for 488 of the paper's 2,160 responses, and 494 of 1,608 held-out judge labels.
+
+The CLI added about 1,250 tokens of its own context (environment notes, date, account email) to each conversation.
+
+## Route 2: sub-agents (current)
+
+- Grading: fresh sub-agents, 16 conversations each, following `src/grader_rate.md`. New conversations are mixed with
+  clinician-rated ones under random ids, so grader error is measured in the same batch. The grader is Sonnet 5.6, not
+  the authors' Sonnet 5, and can see a whole conversation at once, unlike the authors' judge.
+- Chatbot: `.claude/agents/med-chat-*.md` define agents with no tools whose system prompt is the paper's.
+  Agent types load when a session starts, so these need a new session on this branch. Untested so far.
+
+Raw transcripts stay out of the repository. Check them for the account email before sharing.

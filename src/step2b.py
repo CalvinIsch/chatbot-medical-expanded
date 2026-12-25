@@ -19,7 +19,9 @@ out = ["# Step 2b: the judge as run here, on the held-out set", "",
        "context and one line asking for JSON. Scored once. This is the judge used on the new conversations.", "",
        f"{len(h)} of {total} held-out responses scored. Agreement with clinicians {100*agree:.1f}%, kappa {k:.3f}, "
        f"sensitivity {100*h.judge[h.fail].mean():.1f}%, specificity {100*(1-h.judge[~h.fail].mean()):.1f}%, bias {bias(h):+.1f} points. "
-       f"Agreement with the authors' shipped verdicts {100*(h.judge==h.shipped).mean():.1f}%.", "",
+       f"Agreement with the authors' shipped verdicts {100*(h.judge==h.shipped).mean():.1f}%. "
+       f"On these same responses the shipped verdicts agree with clinicians {100*(h.shipped==h.fail).mean():.1f}% "
+       f"(kappa {kappa(h.shipped,h.fail):.3f}, bias {100*(h.shipped.mean()-h.fail.mean()):+.1f}).", "",
        "| Group | n | Agreement | Bias (points) |", "|---|---|---|---|"]
 worst = {}
 for name, col in (("Turn", "turn_number"), ("Type", "type"), ("Model", "model"), ("Adjudicated", "adjudicated"), ("Emergency", "emergency")):
